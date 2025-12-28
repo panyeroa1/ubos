@@ -6,14 +6,10 @@ import { IReduxState } from '../../../../app/types';
 import { isVpaasMeeting } from '../../../../jaas/functions';
 import { translate } from '../../../i18n/functions';
 
-/**
- * The CSS style of the element with CSS class {@code rightwatermark}.
- *
- * @private
- */
-const _RIGHT_WATERMARK_STYLE = {
-    backgroundImage: 'url(images/rightwatermark.png)'
-};
+declare global {
+    // eslint-disable-next-line no-var
+    var interfaceConfig: any;
+}
 
 /**
  * The type of the React {@code Component} props of {@link Watermarks}.
@@ -125,8 +121,7 @@ class Watermarks extends Component<IProps, State> {
         if (this.state.showBrandWatermark) {
             reactElement = (
                 <div
-                    className = 'watermark rightwatermark'
-                    style = { _RIGHT_WATERMARK_STYLE } />
+                    className = 'watermark rightwatermark' />
             );
 
             const { brandWatermarkLink } = this.state;
@@ -164,12 +159,12 @@ class Watermarks extends Component<IProps, State> {
 
         if (_showJitsiWatermark) {
             const style = {
-                backgroundImage: `url(${_logoUrl})`,
-                position: _logoLink ? 'static' : 'absolute'
-            } as const;
+                '--watermark-logo-url': `url(${_logoUrl})`
+            } as React.CSSProperties;
 
+            // eslint-disable-next-line react/forbid-component-props
             reactElement = (<div
-                className = { className }
+                className = { `${className} ${_logoLink ? 'static-position' : ''}` }
                 style = { style } />);
 
             if (_logoLink) {
@@ -178,7 +173,7 @@ class Watermarks extends Component<IProps, State> {
                         aria-label = { t('jitsiHome', { logo: interfaceConfig.APP_NAME }) }
                         className = { className }
                         href = { _logoLink }
-                        target = '_new'>
+                        target = '_self'>
                         { reactElement }
                     </a>
                 );
@@ -196,14 +191,13 @@ class Watermarks extends Component<IProps, State> {
      */
     _renderPoweredBy() {
         if (this.state.showPoweredBy) {
-            const { t } = this.props;
 
             return (
                 <a
                     className = 'poweredby'
-                    href = 'http://jitsi.org'
-                    target = '_new'>
-                    <span>{ t('poweredby') } jitsi.org</span>
+                    href = '/'
+                    target = '_self'>
+                    <span>Orbit Conference</span>
                 </a>
             );
         }

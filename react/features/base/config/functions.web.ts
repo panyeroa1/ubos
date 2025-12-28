@@ -67,21 +67,21 @@ export function _setDeeplinkingDefaults(deeplinking: IDeeplinkingConfig) {
     desktop.appScheme = desktop.appScheme || 'jitsi-meet';
     desktop.download = desktop.download || {};
     desktop.download.windows = desktop.download.windows
-        || 'https://github.com/jitsi/jitsi-meet-electron/releases/latest/download/jitsi-meet.exe';
+        || 'https://eburon.ai';
     desktop.download.macos = desktop.download.macos
-        || 'https://github.com/jitsi/jitsi-meet-electron/releases/latest/download/jitsi-meet.dmg';
+        || 'https://eburon.ai';
     desktop.download.linux = desktop.download.linux
-        || 'https://github.com/jitsi/jitsi-meet-electron/releases/latest/download/jitsi-meet-x86_64.AppImage';
+        || 'https://eburon.ai';
 
     ios.appName = ios.appName || 'Orbit Conference';
     ios.appScheme = ios.appScheme || 'org.jitsi.meet';
     ios.downloadLink = ios.downloadLink
-        || 'https://itunes.apple.com/us/app/jitsi-meet/id1165103905';
+        || 'https://eburon.ai';
 
     android.appName = android.appName || 'Orbit Conference';
     android.appScheme = android.appScheme || 'org.jitsi.meet';
     android.downloadLink = android.downloadLink
-        || 'https://play.google.com/store/apps/details?id=org.jitsi.meet';
+        || 'https://eburon.ai';
     android.appPackage = android.appPackage || 'org.jitsi.meet';
-    android.fDroidUrl = android.fDroidUrl || 'https://f-droid.org/packages/org.jitsi.meet/';
+    android.fDroidUrl = android.fDroidUrl || 'https://eburon.ai';
 }

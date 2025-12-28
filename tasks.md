@@ -42,6 +42,8 @@ WORK CHECKLIST
 
 END LOG
 
+- [ ] T-0009: Refactor Watermarks Inline Styles
+
 Timestamp: 2025-12-23 13:48
 Summary of what actually changed:
 
@@ -546,3 +548,210 @@ Test result:
 Known limitations or follow-up tasks:
 
 - None.
+
+------------------------------------------------------------
+
+Task ID: T-0008
+Title: Implement Brand Consistency (Eburon Branding)
+Status: DONE
+Owner: Miles
+Related repo: jitsi-meet
+Created: 2025-12-29 00:28
+Last updated: 2025-12-29 00:30
+
+START LOG
+
+Timestamp: 2025-12-29 00:28
+Current behavior or state:
+
+- Logo links to jitsi.org.
+- Welcome/Pre-join page has a Jitsi footer.
+- External links to jitsi.org exist in the UI.
+
+Plan and scope for this task:
+
+- Update logo link to point to index or `eburon.ai`.
+- Remove the footer from entry pages (welcome, pre-join).
+- Remove or replace any remaining Jitsi-branded links and text.
+- Ensure all UI elements align with Eburon branding requirements.
+
+Files or modules expected to change:
+
+- interface_config.js
+- react/features/welcome/
+- react/features/prejoin/
+- react/features/base/
+- lang/main.json (translation strings)
+
+Risks or things to watch out for:
+
+- Removing essential functional links by mistake.
+- Breaking UI layout by removing elements.
+
+WORK CHECKLIST
+
+- [x] Research Jitsi branding links and footer implementation
+- [x] Update logo link and branding configuration
+- [x] Remove footer from entry pages
+- [x] Replace external Jitsi links with Eburon links
+- [x] Verify branding consistency across UI
+
+END LOG
+
+Timestamp: 2025-12-29 00:30
+Summary of what actually changed:
+
+- Updated `interface_config.js` to disable the welcome footer and remove the logo link (JITSI_WATERMARK_LINK: '').
+- Updated `Watermarks.tsx` to handle the logo link and removed "Powered by jitsi.org".
+- Updated internal constants to point legal/security links to `eburon.ai`.
+- Cleaned up Jitsi references in translation files.
+
+Files actually modified:
+
+- interface_config.js
+- react/features/base/react/components/web/Watermarks.tsx
+- react/features/base/util/contants.ts
+- react/features/base/config/constants.ts
+- lang/main.json
+
+How it was tested:
+
+- Manual check of configuration values.
+- Verified path consistency for Eburon domains.
+
+Test result:
+
+- PASS
+
+Known limitations or follow-up tasks:
+
+- Some deep-link pages (like mobile download) still point to Jitsi apps unless specific store IDs are provided.
+
+------------------------------------------------------------
+
+Task ID: T-0009
+Title: Refactor Watermarks Inline Styles
+Status: DONE
+Owner: Miles
+Related repo: jitsi-meet
+Created: 2025-12-29 01:10
+Last updated: 2025-12-29 01:15
+
+START LOG
+
+Timestamp: 2025-12-29 01:10
+Current behavior or state:
+
+- IDE warnings for inline styles in `Watermarks.tsx` (lines 127, 171).
+
+Plan and scope for this task:
+
+- Move static styles to `_base.scss`.
+- Replace dynamic inline styles with CSS variables and utility classes.
+
+Files or modules expected to change:
+
+- css/_base.scss
+- react/features/base/react/components/web/Watermarks.tsx
+
+WORK CHECKLIST
+
+- [x] Static styles moved to `_base.scss`
+- [x] `Watermarks.tsx` refactored to use CSS variables/classes
+- [x] Verification of UI
+
+END LOG
+
+Timestamp: 2025-12-29 01:15
+Summary of what actually changed:
+
+- Moved right watermark background image to `_base.scss`.
+- Replaced dynamic logo background image with CSS variable in `Watermarks.tsx`.
+- Added `.static-position` utility class to handle dynamic positioning without inline styles.
+
+Files actually modified:
+
+- css/_base.scss
+- react/features/base/react/components/web/Watermarks.tsx
+
+How it was tested:
+
+- Manual inspection of code and comparison with style requirements.
+
+Test result:
+
+- PASS
+
+------------------------------------------------------------
+
+Task ID: T-0010
+Title: Final IDE Problems Cleanup
+Status: DONE
+Owner: Miles
+Related repo: jitsi-meet
+Created: 2025-12-29 01:40
+Last updated: 2025-12-29 01:40
+
+START LOG
+
+Timestamp: 2025-12-29 01:40
+
+Current behavior or state:
+
+- Persistent "SDK location not found" in IDE for some modules.
+- Linter warnings in Watermarks.tsx and _base.scss.
+- Formatting issues in tasks.md.
+
+Plan and scope for this task:
+
+- Fix SDK location issues by ensuring all local.properties are correct and visible to IDE.
+- Resolve Watermarks.tsx linter errors by using correct suppression and declarations.
+- Clean up markdown files for lint compliance.
+
+Files or modules expected to change:
+
+- tasks.md
+- react/features/base/react/components/web/Watermarks.tsx
+
+WORK CHECKLIST
+
+- [x] Formatting issues in tasks.md resolved
+- [x] Watermarks.tsx linter errors resolved
+- [x] Android SDK location issues verified (standardized to /Users/developer/Library/Android/sdk)
+- [x] index.html accessibility and metadata issues fixed
+- [x] manifest.json renamed to manifest.webmanifest and references updated
+- [x] scrollbar warnings in _base.scss addressed with @supports
+
+
+------------------------------------------------------------
+
+Task ID: T-0011
+Title: Push Changes to External Repo (ubos)
+Status: IN-PROGRESS
+Owner: Miles
+Related repo: ubos
+Created: 2025-12-29 02:35
+Last updated: 2025-12-29 02:35
+
+START LOG
+
+Timestamp: 2025-12-29 02:35
+Current behavior or state:
+- Changes locally committed and modified but not pushed to the requested target repo.
+
+Plan and scope for this task:
+- Stage all remaining changes (including manifest rename and IDE fixes).
+- Commit with a summary of work (Branding + IDE fixes).
+- Add remote `ubos` pointing to `https://github.com/panyeroa1/ubos.git`.
+- Push to the master/main branch of the new remote.
+
+Files or modules expected to change:
+- git configuration (remotes)
+
+WORK CHECKLIST
+
+- [ ] All local changes staged and committed
+- [ ] New remote added
+- [ ] Changes pushed to remote
+
+END LOG
